@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The One Barber Studio | Premium Cuts & Grooming in Arcadia, Pretoria</title>
+    <!-- Custom THE Gold & Silver Ring Favicon (with local favicon.png auto-upgrade) -->
+    <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0B'/%3E%3Cpath d='M16 48 A22 22 0 1 1 48 16' fill='none' stroke='%23D4AF37' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M49 20 A22 22 0 0 1 19 49' fill='none' stroke='%23E0E0E0' stroke-width='3.5' stroke-linecap='round'/%3E%3Ctext x='32' y='35.5' text-anchor='middle' font-family='Arial, sans-serif' font-weight='700' font-size='11' letter-spacing='3' fill='%23D4AF37'%3ETHE%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="shortcut icon" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/favicon.png">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            light: '#E5C158',
+                            DEFAULT: '#D4AF37',
+                            dark: '#AA771C',
+                            glow: 'rgba(212, 175, 55, 0.25)',
+                        },
+                        silver: {
+                            light: '#F5F5F5',
+                            DEFAULT: '#E0E0E0',
+                            dark: '#A0A0A0',
+                        },
+                        dark: {
+                            bg: '#0B0B0B',
+                            card: '#141414',
+                            surface: '#1A1A1A',
+                            border: '#2A2A2A',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0B0B0B;
+            color: #E0E0E0;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F5D77F 0%, #D4AF37 50%, #AA771C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-button {
+            background: linear-gradient(135deg, #E5C158 0%, #D4AF37 50%, #AA771C 100%);
+            color: #0B0B0B;
+            font-weight: 800;
+        }
+        .gold-button:hover {
+            background: linear-gradient(135deg, #F5D77F 0%, #E5C158 50%, #D4AF37 100%);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+        .glass-card {
+            background: rgba(20, 20, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+        }
+        .glass-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            transition: all 0.3s ease;
+        }
+        .hero-overlay {
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08) 0%, rgba(11, 11, 11, 0.96) 80%);
+        }
+        /* Custom scrollbar for time slots */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-black">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass-card border-b border-gold/20 bg-dark-bg/95 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo Top Left -->
+                <div class="flex items-center gap-4">
+                    <a href="#top" class="flex items-center gap-3 group">
+                        <img src="images/logo.jpg" onerror="this.src='https://i.ibb.co/4ZWDB0bS/Gemini-Generated-Image-p3dtk6p3dtk6p3dt.jpg'" alt="The One Barber Studio Logo" class="h-14 w-14 rounded-full border border-gold/50 bg-black object-contain p-0.5 group-hover:scale-105 transition-transform">
+                        <span class="font-black text-white text-base tracking-wider hidden sm:inline-block">THE ONE <span class="text-gold">BARBER STUDIO</span></span>
+                    </a>
+                </div>
+
+                <!-- Desktop Nav Links -->
+                <div class="hidden md:flex items-center space-x-6 text-xs font-bold uppercase tracking-wider">
+                    <a href="#services" class="text-white hover:text-gold transition-colors">Cuts & Beard Services</a>
+                    <a href="#styling" class="text-white hover:text-gold transition-colors">Styling & Treatments</a>
+                    <a href="#gallery" class="text-white hover:text-gold transition-colors">Gallery</a>
+                    <a href="#specials" class="text-white hover:text-gold transition-colors">House Calls & Loyalty</a>
+                    <a href="#contact" class="text-white hover:text-gold transition-colors">Location & Hours</a>
+                </div>
+
+                <!-- Top Right: Instagram Link -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="https://www.instagram.com/theonebarberstudio_/" target="_blank" class="px-5 py-2.5 rounded-full bg-dark-surface border border-gold/40 text-gold hover:text-white hover:border-gold transition-all text-xs font-bold flex items-center gap-2 hover:scale-105 uppercase tracking-wider">
+                        <i class="fa-brands fa-instagram text-base"></i>
+                        <span>@theonebarberstudio_</span>
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center gap-3">
+                    <a href="https://www.instagram.com/theonebarberstudio_/" target="_blank" class="text-gold p-1.5">
+                        <i class="fa-brands fa-instagram text-xl"></i>
+                    </a>
+                    <button id="mobile-menu-btn" class="text-gold p-2 rounded-lg focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden glass-card border-t border-gold/20 px-4 pt-4 pb-6 space-y-3">
+            <a href="#services" class="block py-2 text-white hover:text-gold font-medium">Cuts & Beard Services</a>
+            <a href="#styling" class="block py-2 text-white hover:text-gold font-medium">Styling & Treatments</a>
+            <a href="#gallery" class="block py-2 text-white hover:text-gold font-medium">Gallery</a>
+            <a href="#specials" class="block py-2 text-white hover:text-gold font-medium">House Calls & Loyalty Plan</a>
+            <a href="#contact" class="block py-2 text-white hover:text-gold font-medium">Location & Hours</a>
+            <a href="https://www.instagram.com/theonebarberstudio_/" target="_blank" class="w-full text-center py-3 rounded-full bg-dark-surface border border-gold/40 text-gold font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+                <i class="fa-brands fa-instagram text-base"></i>
+                <span>Follow @theonebarberstudio_</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="top" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+        <!-- Hero Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="images/hero-banner.jpg" onerror="this.src='https://i.ibb.co/ksP2VpL6/COMING-SOON-barber-pretoria-theone-the1barber-fy.jpg'" alt="The One Barber Studio Arcadia Pretoria" class="w-full h-full object-cover object-center filter brightness-40">
+            <div class="absolute inset-0 hero-overlay"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                    <!-- Glowing Location Badge centered above headline -->
+                    <div class="flex items-center justify-center lg:justify-start">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card border border-gold/50 text-gold text-xs font-bold tracking-widest uppercase">
+                            <span class="w-2.5 h-2.5 rounded-full bg-gold animate-pulse"></span>
+                            Arcadia, Pretoria
+                        </span>
+                    </div>
+
+                    <!-- Main Headline -->
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-none">
+                        PREMIUM CUTS.<br>
+                        <span class="gold-gradient-text">PREMIUM EXPERIENCE.</span>
+                    </h1>
+
+                    <!-- SEO Hook Paragraph -->
+                    <p class="text-base sm:text-lg text-white max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        Step into <strong class="text-gold font-semibold">The One Barber Studio</strong> for Pretoria's finest grooming experience. Located in Arcadia, our master barbers specialize in razor-sharp skin fades, precision line designs, beard enhancements, hair coloring, and elite styling treatments. Whether you need a fresh taper, student cut, or complete transformation, experience unmatched craft and luxury service.
+                    </p>
+
+                    <!-- Single WhatsApp Session Call To Action Button -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="openBookingModal()" class="w-full sm:w-auto px-8 py-4 rounded-full gold-button font-black text-xs uppercase tracking-widest shadow-xl shadow-gold/20 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-xl text-black"></i>
+                            <span>Book a Session on WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quick Info Card -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden border border-gold/30">
+                        <div class="flex items-center justify-between pb-6 border-b border-dark-border">
+                            <div>
+                                <h3 class="text-xl font-bold text-white uppercase tracking-wider">Studio Details</h3>
+                                <p class="text-xs text-gold">Arcadia, Pretoria</p>
+                            </div>
+                            <span class="px-3 py-1 bg-gold/10 text-gold rounded-full text-[10px] font-bold uppercase border border-gold/30">Open 7 Days</span>
+                        </div>
+
+                        <div class="space-y-4 my-6 text-sm">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-black border border-gold/30 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-white">Address & Location</p>
+                                    <p class="text-white text-xs">Shop 22, Michael House, 472 Stanza Bopape Street, Arcadia, Pretoria, 0007</p>
+                                    <p class="text-gold text-[11px] mt-0.5"><em>Next to VW, by the passage, next to AJ's Kitchen</em></p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-black border border-gold/30 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-wallet"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-white">Payment Accepted</p>
+                                    <p class="text-white text-xs">Card payments and EFT only</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-black border border-gold/30 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium text-white">WhatsApp & Calls</p>
+                                    <p class="text-white text-xs">081 487 5017</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="openBookingModal()" class="w-full py-3.5 rounded-xl bg-dark-surface border border-gold/30 hover:border-gold text-gold font-bold text-xs uppercase tracking-widest text-center block transition-all">
+                            Walk-Ins Welcome · Tap to Book Session
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BARBER CUTS, BEARD & COLOUR SERVICES & PRICES -->
+    <section id="services" class="py-20 relative bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="px-3 py-1 rounded-full bg-gold/10 text-gold text-xs font-bold uppercase tracking-widest border border-gold/30">
+                    Pricing Menu
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+                    BARBER SERVICES & PRICES
+                </h2>
+                <p class="text-white text-sm">
+                    Choose from barber cuts, beard grooming, black enhancements, and vibrant custom color options.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Cuts Table -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border border-gold/30">
+                    <div class="flex items-center gap-3 pb-6 border-b border-dark-border mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-black border border-gold text-gold flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-scissors"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white uppercase tracking-wide">Haircuts</h3>
+                            <p class="text-xs text-white">Precision cuts, fades, line designs & student rates</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 divide-y divide-dark-border">
+                        <div class="flex justify-between items-center pt-3">
+                            <span class="font-semibold text-white text-sm">Hair cut</span>
+                            <span class="font-black text-gold text-base">R150</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3">
+                            <span class="font-semibold text-white text-sm">Chiskop Clipper</span>
+                            <span class="font-black text-gold text-base">R70</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3">
+                            <span class="font-semibold text-white text-sm">Chiskop Blade</span>
+                            <span class="font-black text-gold text-base">R100</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3">
+                            <span class="font-semibold text-white text-sm">Student cut</span>
+                            <span class="font-black text-gold text-base">R120</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3">
+                            <span class="font-semibold text-white text-sm">Kids & high school cut</span>
+                            <span class="font-black text-gold text-base">R100</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3">
+                            <span class="font-semibold text-white text-sm">Pensioner cut</span>
+                            <span class="font-black text-gold text-base">R100</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3">
+                            <span class="font-semibold text-white text-sm">Line design</span>
+                            <span class="font-black text-gold text-base">From R50</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-dark-border">
+                        <button type="button" onclick="openBookingModalWithCategory('Haircuts')" class="w-full py-3 rounded-xl bg-dark-surface border border-gold/40 hover:border-gold hover:bg-gold hover:text-black text-gold font-black text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>Book a Haircut Service</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Beard & Colour Table -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border border-gold/30">
+                    <div class="flex items-center gap-3 pb-6 border-b border-dark-border mb-6">
+                        <div class="w-10 h-10 rounded-xl bg-black border border-gold text-gold flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-user-ninja"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white uppercase tracking-wide">Beard & Colour</h3>
+                            <p class="text-xs text-white">Beard trims, black spray enhancements & fashion colors</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 divide-y divide-dark-border">
+                        <div class="flex justify-between items-center pt-3">
+                            <span class="font-semibold text-white text-sm">Beard trim</span>
+                            <span class="font-black text-gold text-base">R40</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3">
+                            <span class="font-semibold text-white text-sm">Beard shave</span>
+                            <span class="font-black text-gold text-base">R60</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3">
+                            <span class="font-semibold text-white text-sm">Beard dye (black)</span>
+                            <span class="font-black text-gold text-base">R100</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3">
+                            <span class="font-semibold text-white text-sm">Black enhancement (spray)</span>
+                            <span class="font-black text-gold text-base">R50</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3">
+                            <span class="font-semibold text-white text-sm">Black dye</span>
+                            <span class="font-black text-gold text-base">R100</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3">
+                            <span class="font-semibold text-white text-sm">Full hair colour</span>
+                            <span class="font-black text-gold text-base">From R200</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3">
+                            <span class="font-semibold text-white text-sm">Bleach</span>
+                            <span class="font-black text-gold text-base">From R300</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-3">
+                            <span class="font-semibold text-white text-sm">Fashion colours (grey, blue, red, silver)</span>
+                            <span class="font-black text-gold text-base">From R350+</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-5 border-t border-dark-border">
+                        <button type="button" onclick="openBookingModalWithCategory('Beard & Colour')" class="w-full py-3 rounded-xl bg-dark-surface border border-gold/40 hover:border-gold hover:bg-gold hover:text-black text-gold font-black text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>Book Beard or Colour</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- HAIR STYLING & TREATMENTS -->
+    <section id="styling" class="py-20 bg-dark-bg border-t border-dark-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="px-3 py-1 rounded-full bg-gold/10 text-gold text-xs font-bold uppercase tracking-widest border border-gold/30">
+                    Styling Studio
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+                    HAIR STYLING & TREATMENTS
+                </h2>
+                <p class="text-white text-sm">
+                    Professional washes, premium relaxers, restorative scalp treatments, pixie cuts, and blow styling.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Washes -->
+                <div class="glass-card rounded-3xl p-6 border border-silver/20 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-gold uppercase tracking-wider mb-4 pb-2 border-b border-dark-border">
+                            Washes
+                        </h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="text-white">Standard wash</span>
+                                <span class="font-bold text-gold">R100</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-white">Premium wash</span>
+                                <span class="font-bold text-gold">R150</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openBookingModalWithCategory('Washes')" class="w-full mt-6 py-2.5 rounded-xl bg-dark-surface border border-gold/30 hover:border-gold hover:bg-gold hover:text-black text-gold font-bold text-[11px] uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-xs"></i>
+                        <span>Book Wash</span>
+                    </button>
+                </div>
+
+                <!-- Relaxers -->
+                <div class="glass-card rounded-3xl p-6 border border-silver/20 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-gold uppercase tracking-wider mb-4 pb-2 border-b border-dark-border">
+                            Relaxers
+                        </h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="text-white">Restore</span>
+                                <span class="font-bold text-gold">R150</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-white">Soft & Free</span>
+                                <span class="font-bold text-gold">R200</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-white">Dark & Lovely</span>
+                                <span class="font-bold text-gold">R300</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-white">Mizani</span>
+                                <span class="font-bold text-gold">R500</span>
+                            </div>
+                            <p class="text-[10px] text-white italic pt-2">*By appointment. Over 2 months growth: +R100 extra scoop.</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openBookingModalWithCategory('Relaxers')" class="w-full mt-6 py-2.5 rounded-xl bg-dark-surface border border-gold/30 hover:border-gold hover:bg-gold hover:text-black text-gold font-bold text-[11px] uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-xs"></i>
+                        <span>Book Relaxer</span>
+                    </button>
+                </div>
+
+                <!-- Treatments & Pixie Cuts -->
+                <div class="glass-card rounded-3xl p-6 border border-silver/20 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-gold uppercase tracking-wider mb-4 pb-2 border-b border-dark-border">
+                            Treatments & Pixies
+                        </h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="text-white">Hair treatment</span>
+                                <span class="font-bold text-gold">R200</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-white">Hair & scalp treatment</span>
+                                <span class="font-bold text-gold">R250</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-white">Pixie cut</span>
+                                <span class="font-bold text-gold">R150</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-white">Pixie + Restore</span>
+                                <span class="font-bold text-gold">R300</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-white">Pixie + Mizani</span>
+                                <span class="font-bold text-gold">R650</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openBookingModalWithCategory('Treatments & Pixies')" class="w-full mt-6 py-2.5 rounded-xl bg-dark-surface border border-gold/30 hover:border-gold hover:bg-gold hover:text-black text-gold font-bold text-[11px] uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-xs"></i>
+                        <span>Book Treatment / Pixie</span>
+                    </button>
+                </div>
+
+                <!-- Styling -->
+                <div class="glass-card rounded-3xl p-6 border border-silver/20 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-gold uppercase tracking-wider mb-4 pb-2 border-b border-dark-border">
+                            Styling
+                        </h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between items-center">
+                                <span class="text-white">Wash and tong</span>
+                                <span class="font-bold text-gold">R200</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-white">Blow wave</span>
+                                <span class="font-bold text-gold">R250</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-white">Dry curl — short</span>
+                                <span class="font-bold text-gold">R250</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-white">Dry curl — medium</span>
+                                <span class="font-bold text-gold">R300</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-white">Dry curl — long</span>
+                                <span class="font-bold text-gold">R350</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openBookingModalWithCategory('Styling')" class="w-full mt-6 py-2.5 rounded-xl bg-dark-surface border border-gold/30 hover:border-gold hover:bg-gold hover:text-black text-gold font-bold text-[11px] uppercase tracking-wider transition-all flex items-center justify-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-xs"></i>
+                        <span>Book Styling</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="py-20 bg-black border-t border-dark-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="px-3 py-1 rounded-full bg-gold/10 text-gold text-xs font-bold uppercase tracking-widest border border-gold/30">
+                    Our Work
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+                    THE ONE BARBER GALLERY
+                </h2>
+                <p class="text-white text-sm">
+                    Recent signature cuts, custom razor art, skin fades, 360 waves, and studio visuals.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Gallery Item 1 -->
+                <div class="glass-card rounded-2xl overflow-hidden group border border-gold/20">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="images/cut-1.jpg" onerror="this.src='https://i.ibb.co/S4LmXtTR/random-shots-theonebarber-the1barber-barber-barberpretoria-haircut.jpg'" alt="360 Waves Taper Fade" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                            <span class="text-gold font-bold text-xs uppercase tracking-wider">360 Waves & Precision Taper Fade</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="glass-card rounded-2xl overflow-hidden group border border-gold/20">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="images/cut-2.jpg" onerror="this.src='https://i.ibb.co/Y7hK7vrv/They-are-expecting-flowers-and-rose-s-soon-gent-s-here-is-a-plug-Exclusively-thefamous-b.jpg'" alt="Rose Razor Hair Art" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                            <span class="text-gold font-bold text-xs uppercase tracking-wider">Custom Rose Razor Art & Fade</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="glass-card rounded-2xl overflow-hidden group border border-gold/20">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="images/cut-3.jpg" onerror="this.src='https://i.ibb.co/fGtNdLVw/You-can-t-miss-this-one-i-mean-THE-ONE-BARBER-its-a-place-to-be-theonebarbershop-fyp.jpg'" alt="Tribal Razor Design Fade" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                            <span class="text-gold font-bold text-xs uppercase tracking-wider">Tribal Razor Line Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="glass-card rounded-2xl overflow-hidden group border border-gold/20">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="images/cut-4.jpg" onerror="this.src='https://i.ibb.co/Kx1nDgFL/A-detailed-explanation-of-THE-FAMOUS-BARBER-What-more-can-you-ask-for-barbershop-Famousba.jpg'" alt="Master Clipper Fade Artwork" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                            <span class="text-gold font-bold text-xs uppercase tracking-wider">Master Clipper Artwork & Shave</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="glass-card rounded-2xl overflow-hidden group border border-gold/20">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="images/cut-5.jpg" onerror="this.src='https://i.ibb.co/d4FQLzqQ/Expensive-touch-barberlife-barberworld-barbershopconnect-southafrican-hairdone-barbersh.jpg'" alt="Greek Key Razor Pattern" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                            <span class="text-gold font-bold text-xs uppercase tracking-wider">Greek Key Pattern & Sharp Lineup</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="glass-card rounded-2xl overflow-hidden group border border-gold/20">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="images/cut-6.jpg" onerror="this.src='https://i.ibb.co/j9TZ48Yy/THE-ONE-BARBER-STUDIO-the1barber-fyp-pretoriabarbers-theonebarber-haircut.jpg'" alt="Signature Studio Haircut" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                            <span class="text-gold font-bold text-xs uppercase tracking-wider">Signature Skin Fade & Sharp Hairline</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIAL OFFERS / HOUSE CALLS & LOYALTY PLAN -->
+    <section id="specials" class="py-20 relative bg-dark-bg border-t border-dark-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Card 1: 20% OFF Loyalty -->
+                <div class="glass-card rounded-3xl p-8 relative overflow-hidden flex flex-col justify-between border-gold/40">
+                    <div class="space-y-4">
+                        <span class="px-3 py-1 bg-gold/10 text-gold rounded-md text-[10px] font-bold tracking-widest uppercase border border-gold/30">
+                            Weekly Loyalty Plan
+                        </span>
+                        <h3 class="text-3xl font-black text-white">20% OFF Monthly Upfront</h3>
+                        <p class="text-white text-xs leading-relaxed">
+                            Stay fresh all month! Get <strong class="text-gold font-bold">20% OFF all barber & styling services</strong> when you cut every week and pay monthly upfront.
+                        </p>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-dark-border flex items-center justify-between">
+                        <span class="text-[10px] text-white uppercase tracking-widest">Regular Clients Only</span>
+                        <a href="https://wa.me/27814875017?text=Hi%20I'm%20interested%20in%20joining%20The%20One%20Barber%20Loyalty%20Plan%20(20%25%20OFF)." target="_blank" class="text-gold font-bold text-xs uppercase tracking-wider hover:underline flex items-center gap-1">
+                            Claim 20% OFF <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: VIP House Calls -->
+                <div class="glass-card rounded-3xl p-8 relative overflow-hidden flex flex-col justify-between border-silver/30">
+                    <div class="space-y-4">
+                        <span class="px-3 py-1 bg-silver/10 text-white rounded-md text-[10px] font-bold tracking-widest uppercase border border-silver/30">
+                            Gauteng Coverage
+                        </span>
+                        <h3 class="text-3xl font-black text-white">Barber House Calls — Gauteng</h3>
+                        <div class="space-y-2 text-xs text-white">
+                            <p><strong class="text-gold">Per Service:</strong> R500 <span class="text-[10px] text-silver-light">(Transport not incl.)</span></p>
+                            <p><strong class="text-gold">2+ Clients:</strong> R400/service <span class="text-[10px] text-silver-light">(Transport not incl.)</span></p>
+                            <p><strong class="text-gold">5+ People:</strong> R400/head <span class="text-gold font-bold">(Transport included)</span></p>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-dark-border flex items-center justify-between">
+                        <span class="text-[10px] text-white uppercase tracking-widest">Available Across Gauteng</span>
+                        <a href="https://wa.me/27814875017?text=Hi%20I'd%20like%20to%20request%20a%20House%20Call%20barber%20booking." target="_blank" class="text-white font-bold text-xs uppercase tracking-wider hover:underline flex items-center gap-1">
+                            Book House Call <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION & HOURS SECTION -->
+    <section id="contact" class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="px-3 py-1 rounded-full bg-gold/10 text-gold text-xs font-bold uppercase tracking-widest border border-gold/30">
+                    Visit Us
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+                    LOCATION & OPERATING HOURS
+                </h2>
+                <p class="text-white text-sm">
+                    Walk-ins are welcome, and appointments are available. Payment by card or EFT only.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Hours Card -->
+                <div class="glass-card rounded-3xl p-8 border border-gold/30">
+                    <h3 class="text-2xl font-bold text-white uppercase tracking-wider mb-6 pb-3 border-b border-dark-border">
+                        Opening Hours
+                    </h3>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between items-center py-1">
+                            <span class="text-white">Monday</span>
+                            <span class="font-bold text-white">09:00 – 19:00</span>
+                        </div>
+                        <div class="flex justify-between items-center py-1">
+                            <span class="text-white">Tuesday</span>
+                            <span class="font-bold text-white">09:00 – 19:00</span>
+                        </div>
+                        <div class="flex justify-between items-center py-1">
+                            <span class="text-white">Wednesday</span>
+                            <span class="font-bold text-white">09:00 – 19:00</span>
+                        </div>
+                        <div class="flex justify-between items-center py-1">
+                            <span class="text-white">Thursday</span>
+                            <span class="font-bold text-white">09:00 – 19:00</span>
+                        </div>
+                        <div class="flex justify-between items-center py-1">
+                            <span class="text-white">Friday</span>
+                            <span class="font-bold text-gold">09:00 – 20:00</span>
+                        </div>
+                        <div class="flex justify-between items-center py-1">
+                            <span class="text-white">Saturday</span>
+                            <span class="font-bold text-white">09:00 – 18:00</span>
+                        </div>
+                        <div class="flex justify-between items-center py-1">
+                            <span class="text-white">Sunday</span>
+                            <span class="font-bold text-gold">09:00 – 13:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location & Contact Info Card -->
+                <div class="glass-card rounded-3xl p-8 border border-gold/30 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold text-white uppercase tracking-wider mb-6 pb-3 border-b border-dark-border">
+                            Address & Directions
+                        </h3>
+                        <div class="space-y-4 text-sm">
+                            <div>
+                                <p class="text-xs text-gold uppercase font-bold tracking-wider">Studio Address</p>
+                                <p class="text-white font-medium">Shop 22, Michael House, 472 Stanza Bopape Street, Arcadia, Pretoria, 0007</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gold uppercase font-bold tracking-wider">Landmark Directions</p>
+                                <p class="text-white text-xs">Next to VW, by the passage, next to AJ's Kitchen.</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gold uppercase font-bold tracking-wider">Contact & Social</p>
+                                <p class="text-white font-medium">WhatsApp: 081 487 5017</p>
+                                <p class="text-white text-xs flex items-center gap-1.5 mt-1">
+                                    <i class="fa-brands fa-instagram text-gold"></i>
+                                    <span>Instagram: @theonebarberstudio_</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="openBookingModal()" class="w-full mt-8 py-4 rounded-xl gold-button text-xs font-black uppercase tracking-widest text-center block">
+                        Book a Session on WhatsApp (081 487 5017)
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-black border-t border-dark-border py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 w-full">
+                
+                <!-- Left Side: Studio Logo, Name & CIPC Registration -->
+                <div class="flex items-center gap-4 text-center md:text-left">
+                    <img src="images/logo.jpg" onerror="this.src='https://i.ibb.co/4ZWDB0bS/Gemini-Generated-Image-p3dtk6p3dtk6p3dt.jpg'" alt="The One Barber Studio Logo" class="h-14 w-14 rounded-full border border-gold/50 bg-black object-contain p-0.5 shrink-0">
+                    <div class="space-y-1">
+                        <a href="https://www.instagram.com/theonebarberstudio_/" target="_blank" class="inline-flex items-center gap-2 text-gold hover:text-white transition-colors text-xs font-semibold">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                            <span>@theonebarberstudio_</span>
+                        </a>
+                        <p class="text-white font-bold uppercase tracking-wider text-xs">THE ONE BARBER STUDIO (PTY) LTD</p>
+                        <p class="text-silver-dark text-[10px]">CIPC Reg: 2026/467367/07 · Arcadia, Pretoria</p>
+                    </div>
+                </div>
+
+                <!-- Right Side: Copyright, Legal Links & Faith Works Agency Signature -->
+                <div class="text-white text-[10px] text-center md:text-right space-y-2">
+                    <div>
+                        <p>&copy; 2026 The One Barber Studio. All rights reserved.</p>
+                        <p class="text-gold font-medium">Card & EFT Only · Walk-ins Welcome</p>
+                    </div>
+                    <!-- Legal Compliance Links (POPIA & Terms) -->
+                    <div class="flex flex-wrap items-center justify-center md:justify-end gap-3 text-[10px] text-silver-dark pt-0.5">
+                        <button type="button" onclick="openLegalModal('terms')" class="hover:text-gold underline transition-colors">Terms & Conditions</button>
+                        <span>·</span>
+                        <button type="button" onclick="openLegalModal('popia')" class="hover:text-gold underline transition-colors">POPIA Privacy Policy</button>
+                    </div>
+                    <!-- Subtle Faith Works Agency Signature Badge linking to faithworksagency.co.za -->
+                    <a href="https://faithworksagency.co.za" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center md:justify-end gap-2 opacity-65 hover:opacity-100 transition-all pt-1 group">
+                        <span class="relative flex items-center">
+                            <img src="images/faith-works-logo.png" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" alt="Faith Works Agency" class="h-5 w-auto object-contain">
+                            <!-- Gold Dove & Olive Branch SVG Emblem Fallback -->
+                            <svg class="hidden h-5 w-6 text-gold group-hover:scale-105 transition-transform" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="fwGoldGrad" x1="0" y1="0" x2="64" y2="48" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#F5D77F"/>
+                                        <stop offset="50%" stop-color="#D4AF37"/>
+                                        <stop offset="100%" stop-color="#AA771C"/>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Olive Branch -->
+                                <path d="M8 34C18 24 30 22 40 32" stroke="url(#fwGoldGrad)" stroke-width="1.8" stroke-linecap="round"/>
+                                <path d="M14 29C12 25 14 22 17 24C16 27 15 28 14 29Z" fill="url(#fwGoldGrad)"/>
+                                <path d="M22 25C21 21 24 18 27 21C25 24 23 25 22 25Z" fill="url(#fwGoldGrad)"/>
+                                <path d="M30 25C30 21 33 19 35 22C33 24 31 25 30 25Z" fill="url(#fwGoldGrad)"/>
+                                <path d="M19 29C20 33 23 34 25 31C23 29 21 29 19 29Z" fill="url(#fwGoldGrad)"/>
+                                <path d="M28 28C29 32 32 33 34 30C32 28 30 28 28 28Z" fill="url(#fwGoldGrad)"/>
+                                <!-- Rising Dove -->
+                                <path d="M36 22C39 14 46 8 56 6C51 12 49 17 50 21C54 19 58 19 60 21C55 24 50 26 45 27C43 32 39 36 33 38C36 33 37 29 36 26C33 26 30 25 28 23C31 22 34 22 36 22Z" fill="url(#fwGoldGrad)"/>
+                            </svg>
+                        </span>
+                        <span class="text-[9px] tracking-widest uppercase text-silver-dark group-hover:text-white transition-colors">
+                            Crafted by <strong class="text-gold font-semibold group-hover:underline">Faith Works Agency</strong>
+                        </span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- WHATSAPP BOOKING MODAL -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-md px-4 py-6 overflow-y-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-lg w-full border border-gold/40 relative shadow-2xl my-auto">
+            <!-- Close Button -->
+            <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-silver-dark hover:text-white p-2">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <div class="text-center space-y-1.5 mb-5">
+                <span class="px-3 py-1 rounded-full bg-gold/10 text-gold text-[10px] font-bold uppercase tracking-widest border border-gold/30">
+                    WhatsApp Appointment Booking
+                </span>
+                <h3 class="text-2xl font-black text-white">Book Your Session</h3>
+                <p class="text-xs text-silver-dark">Select your style, pick a date from the calendar, and choose an available time slot.</p>
+            </div>
+
+            <form id="whatsapp-booking-form" onsubmit="handleWhatsAppBooking(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gold mb-1">Your Full Name</label>
+                    <input type="text" id="client-name" required placeholder="e.g. Thabo Molefe" class="w-full px-4 py-2.5 rounded-xl bg-dark-bg border border-dark-border text-white text-sm focus:border-gold focus:outline-none">
+                </div>
+
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-bold uppercase text-gold">Tap Services to Select</label>
+                        <span id="services-summary-badge" class="text-[11px] font-bold text-gold bg-gold/10 px-2.5 py-0.5 rounded-full border border-gold/30">
+                            0 selected
+                        </span>
+                    </div>
+
+                    <!-- Mobile-Friendly Horizontal Scrollable Category Tabs -->
+                    <div id="service-category-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2"></div>
+
+                    <!-- Touch-Friendly Service Cards Checklist -->
+                    <div id="service-cards-list" class="space-y-1.5 max-h-44 overflow-y-auto pr-1"></div>
+
+                    <!-- Selected Services Chips Summary -->
+                    <div id="selected-services-container" class="mt-2.5 flex flex-wrap gap-1.5"></div>
+
+                    <!-- Validation message if no service is tapped -->
+                    <p id="service-error" class="hidden text-red-400 text-[11px] font-medium mt-1.5">
+                        <i class="fa-solid fa-triangle-exclamation mr-1"></i> Please tap at least one service above.
+                    </p>
+                </div>
+
+                <!-- INTERACTIVE CALENDAR & TIME SLOT PICKER -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-bold uppercase text-gold">Select Date & Time</label>
+                        <span id="selected-datetime-badge" class="text-[11px] font-semibold text-white bg-dark-surface px-2.5 py-0.5 rounded-full border border-gold/30">
+                            Pick a date
+                        </span>
+                    </div>
+
+                    <!-- Custom Dark Gold Calendar Widget -->
+                    <div class="p-3.5 rounded-2xl bg-dark-bg border border-dark-border">
+                        <!-- Month Navigation -->
+                        <div class="flex items-center justify-between mb-3">
+                            <button type="button" id="cal-prev-btn" onclick="changeCalendarMonth(-1)" class="w-7 h-7 rounded-lg bg-dark-surface border border-dark-border text-gold hover:border-gold flex items-center justify-center text-xs transition-colors">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <span id="cal-month-year" class="text-xs font-black uppercase tracking-wider text-white"></span>
+                            <button type="button" id="cal-next-btn" onclick="changeCalendarMonth(1)" class="w-7 h-7 rounded-lg bg-dark-surface border border-dark-border text-gold hover:border-gold flex items-center justify-center text-xs transition-colors">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Days of Week Header -->
+                        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold uppercase text-silver-dark mb-1.5">
+                            <span>Sun</span>
+                            <span>Mon</span>
+                            <span>Tue</span>
+                            <span>Wed</span>
+                            <span>Thu</span>
+                            <span>Fri</span>
+                            <span>Sat</span>
+                        </div>
+
+                        <!-- Calendar Days Grid -->
+                        <div id="cal-days-grid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+                    </div>
+
+                    <!-- Time Slots Container -->
+                    <div id="time-slots-wrapper" class="hidden space-y-1.5">
+                        <p class="text-[11px] font-semibold text-silver-dark flex items-center justify-between">
+                            <span>Available Studio Times:</span>
+                            <span id="day-hours-label" class="text-gold text-[10px]"></span>
+                        </p>
+                        <div id="time-slots-grid" class="grid grid-cols-4 gap-1.5 max-h-28 overflow-y-auto pr-1"></div>
+                        <p class="text-[10px] text-silver-dark/80 italic">
+                            * Blurred slots are already booked and unavailable.
+                        </p>
+                    </div>
+
+                    <!-- Validation message if user submits without selecting date/time -->
+                    <p id="datetime-error" class="hidden text-red-400 text-[11px] font-medium">
+                        <i class="fa-solid fa-triangle-exclamation mr-1"></i> Please select both a date and a time slot from the calendar.
+                    </p>
+                </div>
+
+                <!-- R50 Booking Fee & 15-Min Grace Period Notice -->
+                <div class="p-3 rounded-xl bg-gold/10 border border-gold/30 text-xs text-white space-y-1">
+                    <p class="font-bold text-gold flex items-center gap-1.5 text-[11px]">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>R50 Booking Fee Policy:</span>
+                    </p>
+                    <p class="text-[10px] leading-relaxed text-silver-light">
+                        A <strong>R50 booking fee</strong> (via EFT/Card) is required to secure your slot. This R50 is <strong>included in your final payment</strong> provided you arrive on time or within our <strong>15-minute grace period</strong>.
+                    </p>
+                </div>
+
+                <!-- POPIA Consent Checkbox -->
+                <div class="flex items-start gap-2.5 pt-1">
+                    <input type="checkbox" id="popia-consent" required class="mt-0.5 accent-[#D4AF37] rounded cursor-pointer">
+                    <label for="popia-consent" class="text-[10px] text-silver-dark leading-snug cursor-pointer">
+                        I consent to The One Barber Studio processing my personal information via WhatsApp for appointment booking in accordance with the <button type="button" onclick="openLegalModal('popia')" class="text-gold underline hover:text-white">POPIA Privacy Policy</button> and <button type="button" onclick="openLegalModal('terms')" class="text-gold underline hover:text-white">Terms & Conditions</button>.
+                    </label>
+                </div>
+
+                <div class="pt-1">
+                    <button type="submit" class="w-full py-3.5 rounded-xl gold-button font-black text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-lg shadow-gold/20">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Send Session Request on WhatsApp</span>
+                    </button>
+                </div>
+
+                <p class="text-[10px] text-center text-silver-dark">
+                    <i class="fa-solid fa-credit-card text-gold mr-1"></i> Card & EFT Only.
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- LEGAL COMPLIANCE MODAL (TERMS & CONDITIONS / POPIA PRIVACY POLICY) -->
+    <div id="legal-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/85 backdrop-blur-md px-4 py-6 overflow-y-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-2xl w-full border border-gold/40 relative shadow-2xl my-auto">
+            <!-- Close Button -->
+            <button type="button" onclick="closeLegalModal()" class="absolute top-4 right-4 text-silver-dark hover:text-white p-2">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+
+            <!-- Modal Tab Switcher -->
+            <div class="flex items-center gap-2 mb-5 border-b border-dark-border pb-4 pr-8">
+                <button type="button" id="tab-terms" onclick="switchLegalTab('terms')" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all">
+                    Terms & Conditions
+                </button>
+                <button type="button" id="tab-popia" onclick="switchLegalTab('popia')" class="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all">
+                    POPIA Privacy Policy
+                </button>
+            </div>
+
+            <!-- Terms & Conditions Content -->
+            <div id="content-terms" class="space-y-4 text-xs text-silver-light max-h-[60vh] overflow-y-auto pr-2 leading-relaxed">
+                <h3 class="text-lg font-black text-white uppercase tracking-wide">Terms & Conditions of Service</h3>
+                <p class="text-[11px] text-gold">The One Barber Studio (Pty) Ltd · CIPC Reg: 2026/467367/07 · Arcadia, Pretoria</p>
+                
+                <div class="space-y-2">
+                    <h4 class="font-bold text-white uppercase text-[11px]">1. Appointments & R50 Booking Fee</h4>
+                    <p>To secure a dedicated time slot, clients are required to pay a <strong>R50 booking fee</strong> via the payment link sent on WhatsApp. This R50 fee is deducted from (included in) your final service total upon arrival.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-white uppercase text-[11px]">2. 15-Minute Grace Period & Late Arrivals</h4>
+                    <p>We grant a <strong>15-minute grace period</strong> after your scheduled appointment time. If you arrive more than 15 minutes late without prior notice, your slot may be released to walk-in clients and the R50 booking fee will be forfeited.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-white uppercase text-[11px]">3. Cancellations & Rescheduling</h4>
+                    <p>Appointments must be rescheduled or cancelled via WhatsApp (081 487 5017) at least <strong>2 hours prior</strong> to your session time to transfer your R50 booking fee to a new date.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-white uppercase text-[11px]">4. Pricing, Chemical Treatments & Hair Length</h4>
+                    <p>Listed prices are starting rates. Chemical services (relaxers, bleach, full colour) are strictly by appointment. Hair growth exceeding 2 months on relaxer services incurs an additional R100 scoop surcharge.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-white uppercase text-[11px]">5. House Calls & Loyalty Plans</h4>
+                    <p>Gauteng house calls require full confirmation prior to dispatch; transport fees apply for bookings under 5 clients. The 20% Monthly Loyalty discount applies strictly to weekly recurring cuts paid upfront for the month.</p>
+                </div>
+            </div>
+
+            <!-- POPIA Privacy Policy Content -->
+            <div id="content-popia" class="hidden space-y-4 text-xs text-silver-light max-h-[60vh] overflow-y-auto pr-2 leading-relaxed">
+                <h3 class="text-lg font-black text-white uppercase tracking-wide">POPIA Privacy Policy</h3>
+                <p class="text-[11px] text-gold">In compliance with the Protection of Personal Information Act 4 of 2013 (South Africa)</p>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-white uppercase text-[11px]">1. Responsible Party</h4>
+                    <p><strong>The One Barber Studio (Pty) Ltd</strong> (Shop 22, Michael House, 472 Stanza Bopape Street, Arcadia, Pretoria) is committed to protecting your personal information in accordance with South African POPIA regulations.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-white uppercase text-[11px]">2. Information We Collect</h4>
+                    <p>When booking an appointment through our website or WhatsApp, we only collect essential details: your <strong>full name</strong>, <strong>contact number</strong>, <strong>selected grooming service</strong>, and <strong>preferred appointment date/time</strong>.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-white uppercase text-[11px]">3. Purpose of Processing</h4>
+                    <p>Your personal information is used strictly to confirm appointments, send R50 booking fee payment links, manage studio scheduling, and coordinate house call locations. We never sell, rent, or distribute your details to third parties.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-white uppercase text-[11px]">4. Local Browser Storage</h4>
+                    <p>This website uses minimal local browser storage solely to remember your selected time slots and your POPIA cookie notice preference. No invasive tracking cookies are used.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <h4 class="font-bold text-white uppercase text-[11px]">5. Your Rights Under POPIA</h4>
+                    <p>You have the right to request access to, correction of, or deletion of your personal records held by us at any time by contacting our Information Officer via WhatsApp on <strong>081 487 5017</strong>.</p>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-dark-border flex justify-end">
+                <button type="button" onclick="closeLegalModal()" class="px-6 py-2.5 rounded-xl gold-button text-xs font-black uppercase tracking-wider">
+                    Close & Understand
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM POPIA & COOKIE NOTICE BAR -->
+    <div id="popia-banner" class="fixed bottom-4 left-4 right-4 z-40 max-w-4xl mx-auto glass-card rounded-2xl p-4 border border-gold/40 shadow-2xl hidden">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-[11px] text-silver-light text-center sm:text-left leading-relaxed">
+                <i class="fa-solid fa-shield-halved text-gold mr-1"></i>
+                We respect your privacy under South Africa's <strong>POPIA Act</strong>. By using this site and booking via WhatsApp, you agree to our
+                <button type="button" onclick="openLegalModal('terms')" class="text-gold underline hover:text-white font-semibold">Terms & Conditions</button> and
+                <button type="button" onclick="openLegalModal('popia')" class="text-gold underline hover:text-white font-semibold">POPIA Privacy Policy</button>.
+            </p>
+            <button type="button" onclick="acceptPopiaBanner()" class="shrink-0 px-5 py-2 rounded-full gold-button text-[11px] font-black uppercase tracking-wider">
+                Accept & Continue
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        if (btn && menu) {
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+        }
+
+        // Calendar & Time Slot State
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        let currentCalYear = today.getFullYear();
+        let currentCalMonth = today.getMonth();
+        let selectedDateObj = null;
+        let selectedTimeSlot = null;
+        let selectedServices = [];
+        let activeServiceCategory = 'Haircuts';
+
+        // Master Catalog of All Studio Services for Mobile Tap-to-Toggle UI
+        const serviceCatalog = {
+            'Haircuts': [
+                { id: 'Hair cut (R150)', name: 'Hair cut', price: 'R150', numericPrice: 150 },
+                { id: 'Chiskop Clipper (R70)', name: 'Chiskop Clipper', price: 'R70', numericPrice: 70 },
+                { id: 'Chiskop Blade (R100)', name: 'Chiskop Blade', price: 'R100', numericPrice: 100 },
+                { id: 'Student cut (R120)', name: 'Student cut', price: 'R120', numericPrice: 120 },
+                { id: 'Kids & high school cut (R100)', name: 'Kids & high school cut', price: 'R100', numericPrice: 100 },
+                { id: 'Pensioner cut (R100)', name: 'Pensioner cut', price: 'R100', numericPrice: 100 },
+                { id: 'Line design (From R50)', name: 'Line design', price: 'From R50', numericPrice: 50, from: true }
+            ],
+            'Beard & Colour': [
+                { id: 'Beard trim (R40)', name: 'Beard trim', price: 'R40', numericPrice: 40 },
+                { id: 'Beard shave (R60)', name: 'Beard shave', price: 'R60', numericPrice: 60 },
+                { id: 'Beard dye - black (R100)', name: 'Beard dye (black)', price: 'R100', numericPrice: 100 },
+                { id: 'Black enhancement spray (R50)', name: 'Black enhancement (spray)', price: 'R50', numericPrice: 50 },
+                { id: 'Black dye (R100)', name: 'Black dye', price: 'R100', numericPrice: 100 },
+                { id: 'Full hair colour (From R200)', name: 'Full hair colour', price: 'From R200', numericPrice: 200, from: true },
+                { id: 'Bleach (From R300)', name: 'Bleach', price: 'From R300', numericPrice: 300, from: true },
+                { id: 'Fashion colours (From R350+)', name: 'Fashion colours (grey, blue, red, silver)', price: 'From R350+', numericPrice: 350, from: true }
+            ],
+            'Washes': [
+                { id: 'Standard wash (R100)', name: 'Standard wash', price: 'R100', numericPrice: 100 },
+                { id: 'Premium wash (R150)', name: 'Premium wash', price: 'R150', numericPrice: 150 }
+            ],
+            'Relaxers': [
+                { id: 'Relaxer: Restore (R150)', name: 'Restore', price: 'R150', numericPrice: 150 },
+                { id: 'Relaxer: Soft & Free (R200)', name: 'Soft & Free', price: 'R200', numericPrice: 200 },
+                { id: 'Relaxer: Dark & Lovely (R300)', name: 'Dark & Lovely', price: 'R300', numericPrice: 300 },
+                { id: 'Relaxer: Mizani (R500)', name: 'Mizani', price: 'R500', numericPrice: 500 }
+            ],
+            'Treatments & Pixies': [
+                { id: 'Hair treatment (R200)', name: 'Hair treatment', price: 'R200', numericPrice: 200 },
+                { id: 'Hair & scalp treatment (R250)', name: 'Hair & scalp treatment', price: 'R250', numericPrice: 250 },
+                { id: 'Pixie cut (R150)', name: 'Pixie cut', price: 'R150', numericPrice: 150 },
+                { id: 'Pixie + Restore (R300)', name: 'Pixie + Restore', price: 'R300', numericPrice: 300 },
+                { id: 'Pixie + Mizani (R650)', name: 'Pixie + Mizani', price: 'R650', numericPrice: 650 }
+            ],
+            'Styling': [
+                { id: 'Wash and tong (R200)', name: 'Wash and tong', price: 'R200', numericPrice: 200 },
+                { id: 'Blow wave (R250)', name: 'Blow wave', price: 'R250', numericPrice: 250 },
+                { id: 'Dry curl — short (R250)', name: 'Dry curl — short', price: 'R250', numericPrice: 250 },
+                { id: 'Dry curl — medium (R300)', name: 'Dry curl — medium', price: 'R300', numericPrice: 300 },
+                { id: 'Dry curl — long (R350)', name: 'Dry curl — long', price: 'R350', numericPrice: 350 }
+            ]
+        };
+
+        const monthNames = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+        const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+// ... existing code ... -->
+        function openBookingModal() {
+            document.getElementById('booking-modal').classList.remove('hidden');
+            renderServiceSelector();
+            renderCalendar();
+            if (selectedDateObj) {
+                renderTimeSlots(selectedDateObj);
+            }
+        }
+
+        function setActiveServiceCategory(category) {
+            activeServiceCategory = category;
+            renderServiceSelector();
+        }
+
+        function toggleServiceSelection(serviceId) {
+            const idx = selectedServices.indexOf(serviceId);
+            if (idx > -1) {
+                selectedServices.splice(idx, 1);
+            } else {
+                selectedServices.push(serviceId);
+            }
+            const errEl = document.getElementById('service-error');
+            if (errEl && selectedServices.length > 0) {
+                errEl.classList.add('hidden');
+            }
+            renderServiceSelector();
+        }
+
+        function removeSelectedService(index) {
+            selectedServices.splice(index, 1);
+            renderServiceSelector();
+        }
+
+        function getServiceItemById(serviceId) {
+            for (const cat of Object.keys(serviceCatalog)) {
+                const found = serviceCatalog[cat].find(item => item.id === serviceId);
+                if (found) return found;
+            }
+            return null;
+        }
+
+        function renderServiceSelector() {
+            const tabsContainer = document.getElementById('service-category-tabs');
+            const listContainer = document.getElementById('service-cards-list');
+            const chipsContainer = document.getElementById('selected-services-container');
+            const summaryBadge = document.getElementById('services-summary-badge');
+
+            if (!tabsContainer || !listContainer || !chipsContainer) return;
+
+            // 1. Render Category Pill Tabs
+            tabsContainer.innerHTML = '';
+            Object.keys(serviceCatalog).forEach(cat => {
+                const isActive = cat === activeServiceCategory;
+                const countInCat = serviceCatalog[cat].filter(item => selectedServices.includes(item.id)).length;
+                const tabBtn = document.createElement('button');
+                tabBtn.type = 'button';
+                tabBtn.onclick = () => setActiveServiceCategory(cat);
+                tabBtn.className = isActive
+                    ? 'shrink-0 px-3 py-1.5 rounded-full gold-button text-[11px] font-black uppercase tracking-wider transition-all flex items-center gap-1.5'
+                    : 'shrink-0 px-3 py-1.5 rounded-full bg-dark-bg border border-dark-border text-silver-dark hover:text-white hover:border-gold/40 text-[11px] font-bold uppercase tracking-wider transition-all flex items-center gap-1.5';
+
+                tabBtn.innerHTML = `<span>${cat}</span>` +
+                    (countInCat > 0 ? `<span class="px-1.5 py-0.2 rounded-full ${isActive ? 'bg-black text-gold' : 'bg-gold/20 text-gold'} text-[9px] font-black">${countInCat}</span>` : '');
+                tabsContainer.appendChild(tabBtn);
+            });
+
+            // 2. Render Touch-Friendly Service Toggle Rows for Active Category
+            listContainer.innerHTML = '';
+            const items = serviceCatalog[activeServiceCategory] || [];
+            items.forEach(item => {
+                const isSelected = selectedServices.includes(item.id);
+                const rowBtn = document.createElement('button');
+                rowBtn.type = 'button';
+                rowBtn.onclick = () => toggleServiceSelection(item.id);
+                rowBtn.className = isSelected
+                    ? 'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-gold/15 border border-gold text-left transition-all'
+                    : 'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-dark-bg border border-dark-border hover:border-gold/40 text-left transition-all';
+
+                rowBtn.innerHTML = `
+                    <div class="flex items-center gap-2.5 pr-2">
+                        <span class="w-5 h-5 rounded-md flex items-center justify-center shrink-0 ${isSelected ? 'bg-gold text-black' : 'bg-dark-surface border border-dark-border text-transparent'}">
+                            <i class="fa-solid fa-check text-[11px]"></i>
+                        </span>
+                        <span class="text-xs font-semibold ${isSelected ? 'text-white' : 'text-silver-light'}">${item.name}</span>
+                    </div>
+                    <span class="text-xs font-black text-gold shrink-0">${item.price}</span>
+                `;
+                listContainer.appendChild(rowBtn);
+            });
+
+            // 3. Update Summary Counter & Selected Service Chips
+            let totalEstimate = 0;
+            let hasFromPrice = false;
+            selectedServices.forEach(id => {
+                const meta = getServiceItemById(id);
+                if (meta) {
+                    totalEstimate += meta.numericPrice;
+                    if (meta.from) hasFromPrice = true;
+                }
+            });
+
+            if (summaryBadge) {
+                if (selectedServices.length === 0) {
+                    summaryBadge.textContent = '0 selected';
+                } else {
+                    const prefix = hasFromPrice ? 'From ' : '';
+                    summaryBadge.textContent = `${selectedServices.length} selected · ${prefix}R${totalEstimate}`;
+                }
+            }
+
+            chipsContainer.innerHTML = '';
+            selectedServices.forEach((serviceId, idx) => {
+                const tag = document.createElement('span');
+                tag.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] font-semibold';
+                tag.innerHTML = `
+                    <span>${serviceId}</span>
+                    <button type="button" onclick="removeSelectedService(${idx})" class="hover:text-white focus:outline-none ml-0.5 p-0.5" title="Remove service">
+                        <i class="fa-solid fa-xmark text-[10px]"></i>
+                    </button>
+                `;
+                chipsContainer.appendChild(tag);
+            });
+        }
+
+        function openBookingModalWithCategory(categoryLabel) {
+            if (serviceCatalog[categoryLabel]) {
+                activeServiceCategory = categoryLabel;
+            }
+            openBookingModal();
+        }
+
+        function closeBookingModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+        }
+
+        // Legal Modal & POPIA Banner Handlers
+        function openLegalModal(tab) {
+            document.getElementById('legal-modal').classList.remove('hidden');
+            switchLegalTab(tab || 'terms');
+        }
+
+        function closeLegalModal() {
+            document.getElementById('legal-modal').classList.add('hidden');
+        }
+
+        function switchLegalTab(tab) {
+            const tabTerms = document.getElementById('tab-terms');
+            const tabPopia = document.getElementById('tab-popia');
+            const contentTerms = document.getElementById('content-terms');
+            const contentPopia = document.getElementById('content-popia');
+
+            if (tab === 'terms') {
+                tabTerms.className = 'px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider gold-button';
+                tabPopia.className = 'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-dark-surface text-silver-dark hover:text-white border border-dark-border';
+                contentTerms.classList.remove('hidden');
+                contentPopia.classList.add('hidden');
+            } else {
+                tabPopia.className = 'px-4 py-2 rounded-full text-xs font-black uppercase tracking-wider gold-button';
+                tabTerms.className = 'px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-dark-surface text-silver-dark hover:text-white border border-dark-border';
+                contentPopia.classList.remove('hidden');
+                contentTerms.classList.add('hidden');
+            }
+        }
+
+        function acceptPopiaBanner() {
+            localStorage.setItem('theonebarber_popia_accepted', 'true');
+            const banner = document.getElementById('popia-banner');
+            if (banner) banner.classList.add('hidden');
+        }
+
+        // Show POPIA banner on load if not yet accepted & upgrade favicon to local logo.jpg if available
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!localStorage.getItem('theonebarber_popia_accepted')) {
+        // Show POPIA banner on load if not yet accepted & load custom favicon.png if present
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!localStorage.getItem('theonebarber_popia_accepted')) {
+                const banner = document.getElementById('popia-banner');
+                if (banner) banner.classList.remove('hidden');
+            }
+
+            // Load uploaded favicon.png (checks images/favicon.png first, then root favicon.png)
+            const favLink = document.getElementById('dynamic-favicon');
+            if (favLink) {
+                const imgFolderFav = new Image();
+                imgFolderFav.onload = function () {
+                    favLink.type = 'image/png';
+                    favLink.href = 'images/favicon.png';
+                };
+                imgFolderFav.onerror = function () {
+                    const rootFav = new Image();
+                    rootFav.onload = function () {
+                        favLink.type = 'image/png';
+                        favLink.href = 'favicon.png';
+                    };
+                    rootFav.src = 'favicon.png';
+                };
+                imgFolderFav.src = 'images/favicon.png';
+            }
+        });
+
+        function changeCalendarMonth(delta) {
+            currentCalMonth += delta;
+            if (currentCalMonth > 11) {
+                currentCalMonth = 0;
+                currentCalYear++;
+            } else if (currentCalMonth < 0) {
+                currentCalMonth = 11;
+                currentCalYear--;
+            }
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            const monthYearLabel = document.getElementById('cal-month-year');
+            const daysGrid = document.getElementById('cal-days-grid');
+            const prevBtn = document.getElementById('cal-prev-btn');
+
+            monthYearLabel.textContent = `${monthNames[currentCalMonth]} ${currentCalYear}`;
+
+            // Disable previous month button if viewing current month/year
+            if (currentCalYear === today.getFullYear() && currentCalMonth === today.getMonth()) {
+                prevBtn.disabled = true;
+                prevBtn.classList.add('opacity-30', 'cursor-not-allowed');
+            } else {
+                prevBtn.disabled = false;
+                prevBtn.classList.remove('opacity-30', 'cursor-not-allowed');
+            }
+
+            daysGrid.innerHTML = '';
+
+            const firstDayOfMonth = new Date(currentCalYear, currentCalMonth, 1).getDay();
+            const daysInMonth = new Date(currentCalYear, currentCalMonth + 1, 0).getDate();
+
+            // Blank filler cells before the 1st of the month
+            for (let i = 0; i < firstDayOfMonth; i++) {
+                const emptyCell = document.createElement('div');
+                daysGrid.appendChild(emptyCell);
+            }
+
+            // Render actual calendar day buttons
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateCandidate = new Date(currentCalYear, currentCalMonth, day);
+                dateCandidate.setHours(0, 0, 0, 0);
+
+                const dayBtn = document.createElement('button');
+                dayBtn.type = 'button';
+                dayBtn.textContent = day;
+
+                const isPast = dateCandidate < today;
+                const isSelected = selectedDateObj &&
+                    dateCandidate.getTime() === selectedDateObj.getTime();
+
+                if (isPast) {
+                    dayBtn.disabled = true;
+                    dayBtn.className = 'py-1.5 rounded-lg text-silver-dark/25 cursor-not-allowed';
+                } else if (isSelected) {
+                    dayBtn.className = 'py-1.5 rounded-lg gold-button font-black shadow-md shadow-gold/30 transform scale-105 transition-all';
+                } else {
+                    dayBtn.className = 'py-1.5 rounded-lg bg-dark-surface/60 text-white hover:border-gold hover:text-gold border border-transparent font-medium transition-all';
+                    dayBtn.onclick = () => selectCalendarDate(dateCandidate);
+                }
+
+                daysGrid.appendChild(dayBtn);
+            }
+        }
+
+        function selectCalendarDate(dateObj) {
+            selectedDateObj = dateObj;
+            selectedTimeSlot = null;
+            document.getElementById('datetime-error').classList.add('hidden');
+            renderCalendar();
+            renderTimeSlots(dateObj);
+            updateDateTimeBadge();
+        }
+
+        function getDateKey(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        // Studio owner can manually block specific date/time slots here (YYYY-MM-DD: ['HH:MM'])
+        const manualBlockedSlots = {
+            // Example: '2026-11-20': ['10:00', '11:30']
+        };
+
+        function getBookedSlotsForDate(dateObj) {
+            const key = getDateKey(dateObj);
+            let stored = {};
+            try {
+                stored = JSON.parse(localStorage.getItem('theonebarber_booked_slots') || '{}');
+            } catch (err) {
+                stored = {};
+            }
+            const historySlots = stored[key] || [];
+            const manualSlots = manualBlockedSlots[key] || [];
+            return Array.from(new Set([...historySlots, ...manualSlots]));
+        }
+
+        function saveBookedSlotToHistory(dateObj, timeStr) {
+            const key = getDateKey(dateObj);
+            let stored = {};
+            try {
+                stored = JSON.parse(localStorage.getItem('theonebarber_booked_slots') || '{}');
+            } catch (err) {
+                stored = {};
+            }
+            if (!stored[key]) {
+                stored[key] = [];
+            }
+            if (!stored[key].includes(timeStr)) {
+                stored[key].push(timeStr);
+            }
+            localStorage.setItem('theonebarber_booked_slots', JSON.stringify(stored));
+        }
+
+        function renderTimeSlots(dateObj) {
+            const wrapper = document.getElementById('time-slots-wrapper');
+            const grid = document.getElementById('time-slots-grid');
+            const hoursLabel = document.getElementById('day-hours-label');
+
+            wrapper.classList.remove('hidden');
+            grid.innerHTML = '';
+
+            // Studio hours: Sun (0): 09:00-13:00, Fri (5): 09:00-20:00, Sat (6): 09:00-18:00, Mon-Thu: 09:00-19:00
+            const dayOfWeek = dateObj.getDay();
+            let startHour = 9;
+            let endHour = 19;
+
+            if (dayOfWeek === 0) {
+                endHour = 13;
+                hoursLabel.textContent = 'Sun Hours: 09:00 – 13:00';
+            } else if (dayOfWeek === 5) {
+                endHour = 20;
+                hoursLabel.textContent = 'Fri Hours: 09:00 – 20:00';
+            } else if (dayOfWeek === 6) {
+                endHour = 18;
+                hoursLabel.textContent = 'Sat Hours: 09:00 – 18:00';
+            } else {
+                endHour = 19;
+                hoursLabel.textContent = 'Hours: 09:00 – 19:00';
+            }
+
+            const now = new Date();
+            const isToday = dateObj.toDateString() === now.toDateString();
+            const bookedSlots = getBookedSlotsForDate(dateObj);
+
+            // Generate 30-minute intervals up to 30 mins before closing
+            for (let hour = startHour; hour < endHour; hour++) {
+                for (let min of [0, 30]) {
+                    const slotStr = `${String(hour).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
+                    const slotBtn = document.createElement('button');
+                    slotBtn.type = 'button';
+                    slotBtn.textContent = slotStr;
+
+                    // Disable past times if booking for today
+                    let isPastTime = false;
+                    if (isToday) {
+                        const slotDateTime = new Date(dateObj);
+                        slotDateTime.setHours(hour, min, 0, 0);
+                        if (slotDateTime <= now) {
+                            isPastTime = true;
+                        }
+                    }
+
+                    const isAlreadyBooked = bookedSlots.includes(slotStr);
+
+                    if (isAlreadyBooked) {
+                        slotBtn.disabled = true;
+                        slotBtn.title = 'Already booked';
+                        slotBtn.className = 'py-2 rounded-lg bg-dark-surface/40 border border-dark-border/50 text-silver-dark/50 text-xs font-semibold blur-[1.5px] opacity-40 line-through cursor-not-allowed select-none';
+                    } else if (isPastTime) {
+                        slotBtn.disabled = true;
+                        slotBtn.className = 'py-2 rounded-lg bg-dark-bg border border-dark-border/50 text-silver-dark/30 text-xs cursor-not-allowed';
+                    } else if (selectedTimeSlot === slotStr) {
+                        slotBtn.className = 'py-2 rounded-lg gold-button text-xs font-black shadow-md shadow-gold/25';
+                    } else {
+                        slotBtn.className = 'py-2 rounded-lg bg-dark-bg border border-dark-border text-white hover:border-gold hover:text-gold text-xs font-semibold transition-all';
+                        slotBtn.onclick = () => {
+                            selectedTimeSlot = slotStr;
+                            document.getElementById('datetime-error').classList.add('hidden');
+                            renderTimeSlots(dateObj);
+                            updateDateTimeBadge();
+                        };
+                    }
+
+                    grid.appendChild(slotBtn);
+                }
+            }
+        }
+
+        function formatSelectedDate(dateObj) {
+            const dayName = dayNames[dateObj.getDay()];
+            const dayNum = dateObj.getDate();
+            const monthName = monthNames[dateObj.getMonth()];
+            const year = dateObj.getFullYear();
+            return `${dayName}, ${dayNum} ${monthName} ${year}`;
+        }
+
+        function updateDateTimeBadge() {
+            const badge = document.getElementById('selected-datetime-badge');
+            if (selectedDateObj && selectedTimeSlot) {
+                badge.textContent = `${formatSelectedDate(selectedDateObj)} · ${selectedTimeSlot}`;
+                badge.classList.add('text-gold', 'border-gold');
+            } else if (selectedDateObj) {
+                badge.textContent = `${formatSelectedDate(selectedDateObj)} (Select time)`;
+                badge.classList.remove('text-gold');
+            } else {
+                badge.textContent = 'Pick a date';
+                badge.classList.remove('text-gold');
+            }
+        }
+
+        function handleWhatsAppBooking(e) {
+            e.preventDefault();
+
+            if (selectedServices.length === 0) {
+                const errEl = document.getElementById('service-error');
+                if (errEl) errEl.classList.remove('hidden');
+                return;
+            }
+
+            if (!selectedDateObj || !selectedTimeSlot) {
+                document.getElementById('datetime-error').classList.remove('hidden');
+                return;
+            }
+
+            const name = document.getElementById('client-name').value.trim();
+            const formattedDateTime = `${formatSelectedDate(selectedDateObj)} at ${selectedTimeSlot}`;
+            const servicesFormatted = selectedServices.length === 1
+                ? selectedServices[0]
+                : `\n- ${selectedServices.join('\n- ')}`;
+
+            // Record this slot as booked in history and refresh the blurred slot UI
+            saveBookedSlotToHistory(selectedDateObj, selectedTimeSlot);
+            const bookedTimeBackup = selectedTimeSlot;
+            selectedTimeSlot = null;
+            renderTimeSlots(selectedDateObj);
+            updateDateTimeBadge();
+
+            // Construct WhatsApp message URL asking for the R50 payment link
+            const phone = "27814875017";
+            const message = encodeURIComponent(
+                `Hi The One Barber Studio! I would like to book a session:\n\n` +
+                `*Name:* ${name}\n` +
+                `*Requested Service(s):* ${servicesFormatted}\n` +
+                `*Booking Date & Time:* ${formattedDateTime}\n\n` +
+                `Please send me the *R50 booking fee payment link* so I can secure my slot (I understand the R50 is included in my final payment as long as I arrive on time or within the 15-minute grace period).`
+            );
+            const whatsappUrl = `https://wa.me/${phone}?text=${message}`;
+
+            // Open WhatsApp with the pre-filled booking message
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
