@@ -184,7 +184,7 @@
 
                     <!-- Single WhatsApp Session Call To Action Button -->
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <button onclick="openBookingModal()" class="w-full sm:w-auto px-8 py-4 rounded-full gold-button font-black text-xs uppercase tracking-widest shadow-xl shadow-gold/20 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                        <button type="button" onclick="openBookingModal()" class="w-full sm:w-auto px-8 py-4 rounded-full gold-button font-black text-xs uppercase tracking-widest shadow-xl shadow-gold/20 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3">
                             <i class="fa-brands fa-whatsapp text-xl text-black"></i>
                             <span>Book a Session on WhatsApp</span>
                         </button>
@@ -235,7 +235,7 @@
                             </div>
                         </div>
 
-                        <button onclick="openBookingModal()" class="w-full py-3.5 rounded-xl bg-dark-surface border border-gold/30 hover:border-gold text-gold font-bold text-xs uppercase tracking-widest text-center block transition-all">
+                        <button type="button" onclick="openBookingModal()" class="w-full py-3.5 rounded-xl bg-dark-surface border border-gold/30 hover:border-gold text-gold font-bold text-xs uppercase tracking-widest text-center block transition-all">
                             Walk-Ins Welcome · Tap to Book Session
                         </button>
                     </div>
@@ -729,7 +729,7 @@
                         </div>
                     </div>
 
-                    <button onclick="openBookingModal()" class="w-full mt-8 py-4 rounded-xl gold-button text-xs font-black uppercase tracking-widest text-center block">
+                    <button type="button" onclick="openBookingModal()" class="w-full mt-8 py-4 rounded-xl gold-button text-xs font-black uppercase tracking-widest text-center block">
                         Book a Session on WhatsApp (081 487 5017)
                     </button>
                 </div>
@@ -759,7 +759,7 @@
                 <!-- Right Side: Copyright, Legal Links & Faith Works Agency Signature -->
                 <div class="text-white text-[10px] text-center md:text-right space-y-2">
                     <div>
-                        <p>&copy; 2026 The One Barber Studio. All rights reserved.</p>
+                        <p>© 2026 The One Barber Studio. All rights reserved.</p>
                         <p class="text-gold font-medium">Card & EFT Only · Walk-ins Welcome</p>
                     </div>
                     <!-- Legal Compliance Links (POPIA & Terms) -->
@@ -806,7 +806,7 @@
     <div id="booking-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/80 backdrop-blur-md px-4 py-6 overflow-y-auto">
         <div class="glass-card rounded-3xl p-6 sm:p-8 max-w-lg w-full border border-gold/40 relative shadow-2xl my-auto">
             <!-- Close Button -->
-            <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-silver-dark hover:text-white p-2">
+            <button type="button" onclick="closeBookingModal()" class="absolute top-4 right-4 text-silver-dark hover:text-white p-2">
                 <i class="fa-solid fa-xmark text-xl"></i>
             </button>
 
@@ -1111,7 +1111,7 @@
             "July", "August", "September", "October", "November", "December"
         ];
         const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-// ... existing code ... -->
+
         function openBookingModal() {
             document.getElementById('booking-modal').classList.remove('hidden');
             renderServiceSelector();
@@ -1282,9 +1282,6 @@
             if (banner) banner.classList.add('hidden');
         }
 
-        // Show POPIA banner on load if not yet accepted & upgrade favicon to local logo.jpg if available
-        window.addEventListener('DOMContentLoaded', () => {
-            if (!localStorage.getItem('theonebarber_popia_accepted')) {
         // Show POPIA banner on load if not yet accepted & load custom favicon.png if present
         window.addEventListener('DOMContentLoaded', () => {
             if (!localStorage.getItem('theonebarber_popia_accepted')) {
@@ -1292,7 +1289,6 @@
                 if (banner) banner.classList.remove('hidden');
             }
 
-            // Load uploaded favicon.png (checks images/favicon.png first, then root favicon.png)
             const favLink = document.getElementById('dynamic-favicon');
             if (favLink) {
                 const imgFolderFav = new Image();
@@ -1331,7 +1327,6 @@
 
             monthYearLabel.textContent = `${monthNames[currentCalMonth]} ${currentCalYear}`;
 
-            // Disable previous month button if viewing current month/year
             if (currentCalYear === today.getFullYear() && currentCalMonth === today.getMonth()) {
                 prevBtn.disabled = true;
                 prevBtn.classList.add('opacity-30', 'cursor-not-allowed');
@@ -1345,13 +1340,11 @@
             const firstDayOfMonth = new Date(currentCalYear, currentCalMonth, 1).getDay();
             const daysInMonth = new Date(currentCalYear, currentCalMonth + 1, 0).getDate();
 
-            // Blank filler cells before the 1st of the month
             for (let i = 0; i < firstDayOfMonth; i++) {
                 const emptyCell = document.createElement('div');
                 daysGrid.appendChild(emptyCell);
             }
 
-            // Render actual calendar day buttons
             for (let day = 1; day <= daysInMonth; day++) {
                 const dateCandidate = new Date(currentCalYear, currentCalMonth, day);
                 dateCandidate.setHours(0, 0, 0, 0);
@@ -1394,10 +1387,7 @@
             return `${y}-${m}-${d}`;
         }
 
-        // Studio owner can manually block specific date/time slots here (YYYY-MM-DD: ['HH:MM'])
-        const manualBlockedSlots = {
-            // Example: '2026-11-20': ['10:00', '11:30']
-        };
+        const manualBlockedSlots = {};
 
         function getBookedSlotsForDate(dateObj) {
             const key = getDateKey(dateObj);
@@ -1437,7 +1427,6 @@
             wrapper.classList.remove('hidden');
             grid.innerHTML = '';
 
-            // Studio hours: Sun (0): 09:00-13:00, Fri (5): 09:00-20:00, Sat (6): 09:00-18:00, Mon-Thu: 09:00-19:00
             const dayOfWeek = dateObj.getDay();
             let startHour = 9;
             let endHour = 19;
@@ -1460,7 +1449,6 @@
             const isToday = dateObj.toDateString() === now.toDateString();
             const bookedSlots = getBookedSlotsForDate(dateObj);
 
-            // Generate 30-minute intervals up to 30 mins before closing
             for (let hour = startHour; hour < endHour; hour++) {
                 for (let min of [0, 30]) {
                     const slotStr = `${String(hour).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
@@ -1468,7 +1456,6 @@
                     slotBtn.type = 'button';
                     slotBtn.textContent = slotStr;
 
-                    // Disable past times if booking for today
                     let isPastTime = false;
                     if (isToday) {
                         const slotDateTime = new Date(dateObj);
@@ -1546,14 +1533,11 @@
                 ? selectedServices[0]
                 : `\n- ${selectedServices.join('\n- ')}`;
 
-            // Record this slot as booked in history and refresh the blurred slot UI
             saveBookedSlotToHistory(selectedDateObj, selectedTimeSlot);
-            const bookedTimeBackup = selectedTimeSlot;
             selectedTimeSlot = null;
             renderTimeSlots(selectedDateObj);
             updateDateTimeBadge();
 
-            // Construct WhatsApp message URL asking for the R50 payment link
             const phone = "27814875017";
             const message = encodeURIComponent(
                 `Hi The One Barber Studio! I would like to book a session:\n\n` +
@@ -1564,8 +1548,7 @@
             );
             const whatsappUrl = `https://wa.me/${phone}?text=${message}`;
 
-            // Open WhatsApp with the pre-filled booking message
-            window.open(whatsappUrl, '_blank');
+            window.location.href = whatsappUrl;
         }
     </script>
 </body>
